@@ -1,0 +1,15 @@
+### [[Wiki Home](https://github.com/birlrobotics/birl_kitting_experiment/wiki)]
+***
+### Users Guide
+1. [Installation](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Installation)
+1. [Demo](https://github.com/CPFL/Autoware/wiki/Demo)
+1. [Field Test](https://github.com/CPFL/Autoware/wiki/Field-Test)
+1. [Nodes HOWTO](https://github.com/CPFL/Autoware/wiki/Nodes-HOWTO)
+1. [Videos](https://github.com/CPFL/Autoware/wiki/videos)
+1. [FAQ](https://github.com/CPFL/Autoware/wiki/faq)
+
+
+### Developers Guide
+
+1. [Contribution Rules](https://github.com/CPFL/Autoware/wiki/Contribution-Rules) (**Must Read**)
+1. [Overview](https://github.com/CPFL/Autoware/wiki/Overview)
