@@ -9,7 +9,14 @@
 - 视觉传感器 
 
 ## 软件
-需要下载的包，我们一般采用`git clone url`
+如何下载： 
+```
+$ cd ~/your src direction
+$ wstool init . # creates an empty .rosinstall file
+$ wstool merge https://github.com/birlrobotics/birl_kitting_experiment/blob/master/sdk.rosinstall
+$ wstool update # will call git pull on all relevant repo's.
+```
+与本系统相关的包：
 - [birl_kitting_experiment](https://github.com/birlrobotics/birl_kitting_experiment) 
 - [smach_based_introspection_framework](https://github.com/birlrobotics/smach_based_introspection_framework/) 
 - [birl_hmm](https://github.com/birlrobotics/birl_hmm/tree/master/src/birl_hmm) 
