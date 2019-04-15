@@ -1,43 +1,52 @@
 # How_to_run
 
-1.**Launch Baxter Robot**
+1. **Setup the Baxter Robot**
 
+Please follow the instructions below to ensure you properly setup the Baxter robot.
 - [Baxter setup](http://sdk.rethinkrobotics.com/wiki/Baxter_Setup)
 
-2.**Online Update Robot URDF**
+2. **Online Update Robot URDF**
 
-Due to the installation of FT sensor and Tactile sensor in the right hand, we need to online update real robot's URDF so that its dynamics won't be affected. Every time turn the robot on, you need  do this again.
+Due to the installation of an FT sensor and a pair of Tactile sensors in the right hand, we need to update Baxter's standard URDF description file to the current physical configuration so as to ensure that the robot dynamics won't be affected. This process has to be done online and every time turn the robot is turned on. So you need to run the below command every time you run these experiments. 
 ```
 rosrun birl_baxter_online_urdf_update update_urdf.py
 ```
 
-3.**Launch Camera, Two methods are provided：**
+3. **Launch Camera. Two methods are provided：**
 
-Scheme 1： Launch Xtion camera mounted on baxter base
+Scheme 1： Launch Xtion camera mounted on baxter's base
 ```
 roslaunch openni2_launch openni2.launch 
 ```
-Scheme 2： Launch baxter's built-in left camera 
+Scheme 2： Launch baxter's built-in left hand camera 
 ```
 rosrun birl_kitting_experiment setup_baxter_left_hand_camera.py
 ```
-To better detect objects by robot left camera, A set of robot left joint angle's are set by hand.
+Note that to better detect objects by the robot's left camera, we command the left arm to move to an optimized position for our experiment. These are hard-coded values. 
 ```
 rosrun birl_kitting_experiment set_left_arm2static_pose.py
 ```
-In the current experiment setup, we use alvar marker attached on object's surface to get its ID and pose. Due to vision's error and the Z axis published by marker is pointing up, we need make a specified transformation for the object to reduce the error and also make the Z axis point down. 
+In the current experiment setup, we use alvar markers attached on each plane of an object's surface to get an object's ID and pose. Due to vision's error and the z-axis published by marker is pointing up, we need to make a hard-coded transformation to minimize the pose error of the object produced by the image processing. We also set the z-axis to point down. 
 
 ```
 roslaunch birl_kitting_experiment alvar_marker_demo.launch
 ```
+Computer Optimization: 
+The process complexity of running all these processes in one single computer, depending on your processing power, might require you to run on multiple workstations. 
 
-4.**Setup Sensors**
+TODO: Describe which processes to run in which computers.
+TODO: Describe how to connect different computers to the same ROS master.  
+ 
+4. **Sensor setup**
 
-For some unknown reasons, if the sensor port cannot be found, you might need plug out and in for several times. E.g. `cannot find /tty/~~`.  Or if the sensor port is shown busy, you might need to `chmod 776  /tty/*`
 - **Launch FT Sensors**
 ```
 rosrun robotiq_force_torque_sensor rq_sensor
 ```
+Note:if the sensor port cannot be found, you might need to unplug and replug any of the sensor cables going into the computer. Sometimes, you might need to repeat this process several times. E.g. `cannot find /tty/~~`.  
+
+Also, if the sensor port is shown to be busy, try the following command: `chmod 776  /tty/*`
+
 - **Launch Tactile Sensor**
 
 ```
