@@ -1,11 +1,13 @@
 ## Data Collection
-```
-1. optional sensors: Force/Torque, EndPoint, Tactical...
-2. open /home/birl-spai-ubuntu14/baxter_ws/src/SPAI/smach_based_introspection_framework/src/smach_based_introspection_framework/config/anomaly_detection_config.py  for modifying the interested filtering_scheme
+
+These services will be used to train models of skills. Such models may be either nominal or anomalous. Multimodal sensory data is used to train them. Which sensory modalities are used are optional, in our work we used: Joint angle positions, joint angle velocities, joint torques, Endeffector Cartesian coordinates, Endeffector FT values, Tactile Sensor input. 
+
+To select which sensor modalities you want to use, they need to be set within a python script called `anomaly_detection_config.py`. This file is a relative path within the (smach_based_introspection_framework)[https://github.com/birlrobotics/smach_based_introspection_framework]: (./smach_based_introspection_framework/src/smach_based_introspection_framework/config/anomaly_detection_config.py)[https://github.com/birlrobotics/smach_based_introspection_framework/blob/master/src/smach_based_introspection_framework/config/anomaly_classification_config.py].
+
 3. open /home/birl-spai-ubuntu14/baxter_ws/src/SPAI/smach_based_introspection_framework/src/smach_based_introspection_framework/_constant.py  for modifying the online (including  data collection, online expermental test) working directory, 
 e.g. introspection_data_folder  = .../.../introspection_data_folder
 4. 
-```
+
 If we want to evaluate the models offline with variable signal conbinations, we should copy the recorded data from online working directory to a rename directory.
 ```
 e.g. 
