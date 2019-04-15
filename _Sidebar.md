@@ -9,7 +9,7 @@
 1. [Nodes HOWTO](https://github.com/CPFL/Autoware/wiki/Nodes-HOWTO)
 1. [Videos](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Videos)
 1. [FAQ](https://github.com/birlrobotics/birl_kitting_experiment/wiki/FAQ)
-1. [Hongmin wiki](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Honming's-wiki)
+1. [Anomaly Detection & Classification](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification)
 
 
 ### Developers Guide
