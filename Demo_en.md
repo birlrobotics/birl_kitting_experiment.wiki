@@ -31,7 +31,7 @@ In the current experiment setup, we use alvar markers attached on each plane of 
 ```
 roslaunch birl_kitting_experiment alvar_marker_demo.launch
 ```
-Computer Optimization: 
+TODO: Computer Optimization: 
 The process complexity of running all these processes in one single computer, depending on your processing power, might require you to run on multiple workstations. 
 
 TODO: Describe which processes to run in which computers.
@@ -53,27 +53,34 @@ Also, if the sensor port is shown to be busy, try the following command: `chmod 
 rosrun tactilesensors4 PollData4
 ```
 
-5.**Launch Moveit**
-- Due the installation of sensors on the End-effector, Moveit also need to be updated. Otherwise, robot planer and IK solver cannot find valid solution.
-- In order to communicate with the real robot, baxter uses `joint_action_server` as its connector.
+5.**Launch MoveIt**
+- Due the installation of sensors on the End-effector, MoveIt also needs to be updated. Otherwise, the robot planer and the IK solver cannot find a valid solution.
+- In order to communicate with the real robot, launch the JointActionServer shown below to synchronize data between MoveIt and Baxter.
 ```
 rosrun baxter_interface joint_trajectory_action_server.py
 ```
-- Due to the mechanism in moveit, it need `topic： robot/joint_state` to map real robot's behavior. However, The corresponding topic from Baxter is `topic： robot/joint_states`. In order to match them, we write a script that can map `robot/joint_states` to `robot/joint_state`. and this script has been added to moveit launch file.
+- Due to the MoveIt's internal mechanics, it needs the topic `robot/joint_state` to map the real robot's behavior. However, the corresponding topic from Baxter has an additional s `topic： robot/joint_states`. In order to match them, we write a script that maps `robot/joint_states` to `robot/joint_state`. This script has been added to the MoveIt launch file below:
 ```
 roslaunch birl_moveit_r_ft_config birl_baxter_gripper.launch
 ```
-6.**Running Experiment**
+6.**Running the Experiment**
+To run the kitting experiment, roslaunch as shown below:
 ```
 rosrun birl_kitting_experiment smach_based_kitting_experiment_runner.py
 ```
+Note:
+You need to distinguish the goal of running the experiment (training/testing). During training, you will run the nominal version of the experiment. There will be no need to start the anomaly detection nor the anomaly classification services. During testing, those two services (listed below) should be started first. Anomaly detection publishes flags that are used by both the kitting experiment and anomaly classification nodes. Some warning messages will be published if a node is missing.
+
 7.**Launch Anomaly detection service**
-- At least 5 set of demos are enough to train the model for anomaly detection
+Has two modalities: training and testing. For further details click (here)[https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification].
+- Training: run at least 5 set of demos are enough to train the model for anomaly detection
 ```
 rosrun smach_based_introspection_framework anomaly_detection.py
 ```
+
 8.**Launch Anomaly Classification**
-_ To train the anomaly classifier, Some anomalous demo is needed.
+Has two modalities: training and testing. For further details click (here)[https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification].
+- To train the anomaly classifier, Some anomalous demo is needed.
 ```
 rosrun smach_based_introspection_framework redis_based_anomaly_classification.py
 ```
