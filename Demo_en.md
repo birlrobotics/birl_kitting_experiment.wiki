@@ -72,14 +72,14 @@ Note:
 You need to distinguish the goal of running the experiment (training/testing). During training, you will run the nominal version of the experiment. There will be no need to start the anomaly detection nor the anomaly classification services. During testing, those two services (listed below) should be started first. Anomaly detection publishes flags that are used by both the kitting experiment and anomaly classification nodes. Some warning messages will be published if a node is missing.
 
 7.**Launch Anomaly detection service**
-Has two modalities: training and testing. For further details click (here)[https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification].
+Has two modalities: training and testing. For further details click [here](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification).
 - Training: run at least 5 set of demos are enough to train the model for anomaly detection
 ```
 rosrun smach_based_introspection_framework anomaly_detection.py
 ```
 
 8.**Launch Anomaly Classification**
-Has two modalities: training and testing. For further details click (here)[https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification].
+Has two modalities: training and testing. For further details click [here](https://github.com/birlrobotics/birl_kitting_experiment/wiki/Anomaly-Detection-and-Classification).
 - To train the anomaly classifier, Some anomalous demo is needed.
 ```
 rosrun smach_based_introspection_framework redis_based_anomaly_classification.py
